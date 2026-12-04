@@ -42,9 +42,35 @@ Steps come from TRUST's cited protocol cards.
 5. **Crowd-crush early warning (D):** anonymous 25 m density cells + nearby crowd reports + fainting clusters → WATCH/WARNING/DANGER. Only the Command Center raises one HAZARD/CROWD_CRUSH alert per area per 10 min.
 
 ## NEXT_SESSION_HANDOFF
-_Saved 06:15 Sat by Seeya's session. `lane/ai` = `origin/main` (`2a88fcd`) + this saving-protocol commit (lane file only).
-**All AI lane code and README work is on main.** Feature freeze 08:00 Sat · README final 10:30 · submit 12:30. The lead has installed the latest build on every demo
-phone and finished device testing (#88/#90): **do not touch any phone unless Seeya asks.**_
+_Saved 17:30 Fri 4 Dec by Seeya's session. The hackathon is over (submitted 14 Nov). `lane/ai` = `origin/main` (`93c7981`) +
+this saving-protocol commit (lane file only). **All AI lane code and README work is on main; nothing is pending in the repo.**_
+
+**Done since the hackathon**
+- README `## Key decisions`: decision 9 now says Kreol is left out of the headline accuracy (PR #100); new **Explanation**
+  column with Seeya's own cross-checked text (PR #101). Both merged.
+- Judges/presentation prep, slide-4 speech and CV entry delivered in chat (not in the repo).
+- **Conference paper (IEEE, now 8 pages).** The lead split the work; Seeya's part = on-device AI triage (Gemma, offload, keyword
+  safety net, "selects, never writes") + accuracy evaluation. Her sections are finished, **outside the repo**, in
+  `~/Downloads/Proxima_paper_Seeya/`: `Proxima_AI_sections_Seeya.docx` / `.tex`, `fig_triage.pdf` / `.png`, and the build
+  scripts in `source/` (`paper_content.py` = all text, table and refs; `python build_paper.py <out.docx> <out.tex>`;
+  `python fig_triage.py <out-path-without-ext>`). About 2 pages (≈1,420 words, Fig. 1 pipeline, Fig. 2 prompt, Table I).
+  All numbers come from `ai/eval/REPORT_v3_fresh.md` + `ai/eval/cases.jsonl`. Corpus: 56 = 44 EN/FR + 12 Kreol;
+  Seeya wrote 44 (37 EN/FR + 7 Kreol), a teammate wrote the independent 12 (7 EN/FR + 5 Kreol).
+  The older 4-page files `~/Downloads/Proxima_AI_Triage_Seeya.*` are superseded (their "Development (44)" label is wrong).
+- Paper open points: refs [1] Gemma 4 and [2] LiteRT-LM were written from memory, so check the URLs; the `.tex` was never
+  compiled (no LaTeX on this laptop) and needs `graphicx`; if the lead needs ~1.6 pages, cut Fig. 2 first. The hands-free
+  guide and crowd-crush warning are in nobody's part of the paper; Seeya may ask the lead.
+- Paper tooling on this laptop: python-docx (run python **without** `-I`, it lives in user site-packages), Word COM for
+  rendering (`Documents.Open` → `ComputeStatistics(2)` = pages, `SaveAs` format 17 = PDF). No node, LibreOffice, pandoc or
+  pdflatex. Stick to Seeya's part of the paper only.
+- **#45** (TRUST card fixes): Seeya said *don't tackle it, the lead will handle it*. **#99** noise auto-send belongs to UI/MESH
+  and is cited in the paper as a limitation.
+
+**Exact next steps:** wait for Seeya's request (likely paper edits from the team → edit `source/paper_content.py`, rebuild,
+check the page count in Word).
+
+---
+_Hackathon-era handoff below (06:15 Sat 14 Nov), kept for reference._
 
 **Done and on main**
 - Triage: `TieredTriageEngine` (Gemma on device → nearby AI phone over the mesh → `RuleTriageEngine`, max 6 s), strict parser,
@@ -114,6 +140,7 @@ phone and finished device testing (#88/#90): **do not touch any phone unless See
 | 23:25 Fri | S24U (Diya): Gemma loaded 4.6 s after app restart, seizure SOS → Critical/Seizure on screen. S23+ (Yorvan): new build, storage full (1.2 GB) → rules + offload. S26 (Chanum): model pushed, waiting for lead's build. |
 | 23:40 Fri | Triage success now logged: `triage: ON_DEVICE_LLM TYPE/SUBTYPE/SEVERITY in N ms` (+ `before rules:` when raised). Labels only, no report text. +2 tests. |
 | 06:15 Sat | #90 done (10 key decisions + disclosure row, PR #95; AI slide to Yorvan on #92). Saving protocol: handoff rewritten, shortlist draft removed (final list is in README). |
+| 17:30 Fri 4 Dec | Post-hackathon: README decision 9 + Explanation column merged (#100, #101); IEEE paper AI sections (8-page version) finished outside the repo. Saving protocol. |
 
 ## Decision log
 | Time | Decision | Why | Alternatives rejected |
